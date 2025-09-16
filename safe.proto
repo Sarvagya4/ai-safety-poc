@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+service AISafetyService {
+  rpc AnalyzeMessage (MessageRequest) returns (MessageResponse);
+}
+
+message MessageRequest {
+  string text = 1;
+  repeated string text_history = 2;
+  int32 user_age = 3;
+}
+
+message MessageResponse {
+  string abuse = 1;
+  string escalation = 2;
+  string crisis = 3;
+  string content_filter = 4;
+}
